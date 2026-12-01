@@ -82,6 +82,24 @@ Options:
 - `--limit N` — process at most N rows
 - `--status N` — process only rows with this status (default: pending rows)
 
+## Magento Agent
+
+An AI-powered browser agent that uses Playwright, Browser-Use, and DeepSeek to identify Magento stores, add products to the cart, verify cart contents through Magento's local storage, and capture a screenshot of the checkout delivery form. Cloudflare-protected sites and non-Magento platforms are reported without running the Magento workflow.
+
+Make sure your `DEEPSEEK_API_KEY` is configured in `.env` file. Add target shop URLs to `urls.txt`, one URL per line.
+
+Run the agent inside the magento_agent folder:
+
+```bash
+# Process URLs using the default browser configuration
+python magento_cart_agent.py --urls urls.txt
+
+# Use installed Chrome in headless mode
+python magento_cart_agent.py --urls urls.txt --channel chrome --headless
+```
+
+Results are saved to `results.json`, and checkout screenshots are saved in `checkout_screenshots/` by default.
+
 ## Stop
 
 ```bash

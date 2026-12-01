@@ -5,3 +5,7 @@ uploads/
 video/
 *.webm
 .DS_Store
+magento_agent/.env
+magento_agent/checkout_screenshots/
+magento_agent/results.json
+magento_agent/__pycache__/
